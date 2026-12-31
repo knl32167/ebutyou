@@ -2,6 +2,13 @@
 
 Standalone legacy-friendly video & audio streaming client for **Android 2.3.3 (API 10)** through **Android 16 (API 36)**, written in pure Java 7 + Android Framework (zero AndroidX, zero native `.so`, single-DEX R8-shrunk APK).
 
+## Download (Prebuilt Binaries)
+Get the latest ready-to-use builds from **[Releases (Latest)](https://github.com/knl32167/ebutyou/releases/latest)**:
+- **Windows PC (Recommended — unzip & run):** `EbutYouPC-v2.0.0-win64-portable.zip` (bundles `EbutYouPC.exe` + `libmpv-2.dll` + usage guide; zero Edge/WebView/FFmpeg/Python required).
+- **Windows PC (Quick update):** `EbutYouPC.exe` (replace the EXE next to your existing `libmpv-2.dll`).
+- **Android 2.3.3 → 16:** `EbutYou.apk` (direct install) & `EbutYou.aab` (Google Play).
+- **Integrity check:** `SHA256SUMS.txt`
+
 ## Highlights
 - **Pure-Java TLS 1.2 (`bctls`)**: Runs directly over `java.net.Socket` via `TlsClientProtocol` on Android 2.3–4.4 (or toggled on modern Android for testing), bypassing broken OpenSSL/Stagefright stacks.
 - **Local HTTP Range Proxy (`127.0.0.1`)**: Streams HTTPS progressive MP4 / M4A / HLS `.m3u8` safely into Android's `MediaPlayer` with byte-range seeking.
