@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="no-referrer">
+  <title>EbutYou PC</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect x='2' y='8' width='44' height='32' rx='10' fill='%23FF0033'/%3E%3Cpolygon points='20,16 34,24 20,32' fill='%23FFFFFF'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-left">
+      <button id="btn-menu" class="icon-btn" title="Thu gọn / mở menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v2H3V6zm0 5h18v2H3v-2zm0 5h18v2H3v-2z"/></svg>
+      </button>
+      <a id="brand-home" class="brand" href="#home" title="Trang chủ EbutYou">
+        <span class="brand-badge">
+          <svg viewBox="0 0 24 24"><path d="M9 7l9 5-9 5V7z"/></svg>
+        </span>
+        <span class="brand-name">EbutYou</span>
+        <span class="brand-tag">PC</span>
+      </a>
+    </div>
+
+    <div class="topbar-center">
+      <form id="search-form" class="search-form" autocomplete="off">
+        <div class="search-box">
+          <input id="search-input" type="text" placeholder="Tìm kiếm video, nhạc, kênh..." data-i18n-placeholder="search_placeholder" aria-label="Tìm kiếm" spellcheck="false">
+          <button id="btn-search-clear" class="search-clear hidden" type="button" title="Xoá từ khoá" aria-label="Xoá">&times;</button>
+        </div>
+        <button id="btn-search-submit" class="search-submit" type="submit" title="Tìm kiếm" aria-label="Tìm kiếm">
+          <svg viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27A6.47 6.47 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79L19 20.49 20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+        </button>
+        <div id="suggest-dropdown" class="suggest-dropdown hidden" role="listbox"></div>
+      </form>
+    </div>
+
+    <div class="topbar-right">
+      <button id="btn-multi-select" class="pill-btn compact-pill" data-i18n="multi_select" title="Chọn nhiều video để tải cùng lúc">Chọn tải</button>
+      <button id="btn-downloads-toggle" class="pill-btn compact-pill dl-nav-btn" title="Quản lý tải xuống">
+        <span id="dl-nav-label" data-i18n="downloads">Tải xuống</span>
+        <span id="dl-nav-badge" class="dl-badge hidden">0</span>
+      </button>
+      <button id="btn-hide-tray" class="icon-btn" data-i18n-title="hide_tray_title" title="Thu xuống khay hệ thống (vẫn phát nền)" aria-label="Thu xuống khay">
+        <svg viewBox="0 0 24 24"><path d="M5 17h14v2H5v-2zm7-3l5-5h-3V4h-4v5H7l5 5z"/></svg>
+      </button>
+      <button id="btn-lang" class="pill-btn compact-pill lang-toggle-btn" data-i18n-title="lang_toggle_title" title="Chuyển ngôn ngữ Việt / Anh (VI / EN)">VI</button>
+      <button id="btn-theme" class="icon-btn" data-i18n-title="theme_title" title="Đổi giao diện Sáng / Tối" aria-label="Đổi giao diện">
+        <svg id="icon-theme" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+      </button>
+      <button id="btn-account" class="account-pill" title="Tài khoản &amp; Ghép nối 6 số">
+        <span id="account-dot" class="status-dot"></span>
+        <img id="account-avatar" class="account-mini-avatar hidden" alt="" referrerpolicy="no-referrer">
+        <span id="account-label">Cá nhân</span>
+      </button>
+      <button id="btn-settings" class="icon-btn" title="Cài đặt" aria-label="Cài đặt">
+        <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.02 7.02 0 0 0-1.62-.94l-.36-2.54a.48.48 0 0 0-.48-.41h-3.84a.48.48 0 0 0-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.5.5 0 0 0-.59.22L2.74 8.87a.5.5 0 0 0 .12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58a.5.5 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1 1 12 8.4a3.6 3.6 0 0 1 0 7.2z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Layout -->
+  <div class="shell">
+    <aside id="sidebar" class="sidebar" aria-label="Điều hướng">
+      <nav class="nav-group">
+        <button class="nav-item active" data-tab="home" data-i18n-title="nav_home" title="Trang chủ">
+          <svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z"/></svg>
+          <span data-i18n="nav_home">Trang chủ</span>
+        </button>
+        <button class="nav-item" data-tab="explore" data-i18n-title="nav_explore" title="Khám phá">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm2.19 12.19L6 18l3.81-8.19L18 6l-3.81 8.19zM12 10.9a1.1 1.1 0 1 0 1.1 1.1 1.1 1.1 0 0 0-1.1-1.1z"/></svg>
+          <span data-i18n="nav_explore">Khám phá</span>
+        </button>
+        <button class="nav-item" data-tab="saved" data-i18n-title="nav_saved" title="Đã lưu">
+          <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-8 12.5v-9l6 4.5-6 4.5z"/></svg>
+          <span data-i18n="nav_saved">Đã lưu</span>
+        </button>
+        <button class="nav-item" data-tab="offline" data-i18n-title="nav_offline" title="Đã tải về (Xem offline)">
+          <svg viewBox="0 0 24 24"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+          <span data-i18n="nav_offline">Đã tải</span>
+        </button>
+        <button class="nav-item" data-tab="profile" data-i18n-title="nav_profile" title="Cá nhân">
+          <svg viewBox="0 0 24 24"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
+          <span data-i18n="nav_profile">Cá nhân</span>
+        </button>
+      </nav>
+
+      <div class="nav-divider"></div>
+
+      <nav class="nav-group nav-secondary">
+        <button id="nav-pair" class="nav-item" data-i18n-title="nav_pair" title="Ghép nối điện thoại">
+          <svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14zm-5-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
+          <span data-i18n="nav_pair">Ghép nối ĐT</span>
+        </button>
+        <button id="nav-settings" class="nav-item" data-i18n-title="nav_settings" title="Cài đặt">
+          <svg viewBox="0 0 24 24"><path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65-2-3.46-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65H9.03l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1-2 3.46 2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65 2 3.46 2.49-1c.52.4 1.08.73 1.69.98l.38 2.65h5.94l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1 2-3.46-2.11-1.65zM12 15.5a3.5 3.5 0 1 1 0-7 3.5 3.5 0 0 1 0 7z"/></svg>
+          <span data-i18n="nav_settings">Cài đặt</span>
+        </button>
+        <button id="nav-quit" class="nav-item nav-danger" data-i18n-title="nav_quit" title="Thoát hoàn toàn">
+          <svg viewBox="0 0 24 24"><path d="M13 3h-2v10h2V3zm4.83 2.17l-1.42 1.42A6.92 6.92 0 0 1 19 12c0 3.87-3.13 7-7 7s-7-3.13-7-7c0-2.19 1.01-4.14 2.58-5.42L6.17 5.17A8.93 8.93 0 0 0 3 12a9 9 0 0 0 18 0c0-2.74-1.23-5.18-3.17-6.83z"/></svg>
+          <span data-i18n="nav_quit">Thoát app</span>
+        </button>
+      </nav>
+    </aside>
+
+    <main id="main-content" class="main-content">
+      <!-- Category Chips (Home only) -->
+      <div id="chips-bar" class="chips-bar">
+        <button class="chip active" data-chip="" data-i18n="chip_all">Tất cả</button>
+        <button class="chip" data-chip="Âm nhạc" data-i18n="chip_music">Âm nhạc</button>
+        <button class="chip" data-chip="Trò chơi" data-i18n="chip_gaming">Trò chơi</button>
+        <button class="chip" data-chip="Tin tức" data-i18n="chip_news">Tin tức</button>
+        <button class="chip" data-chip="Thể thao" data-i18n="chip_sports">Thể thao</button>
+        <button class="chip" data-chip="Podcast" data-i18n="chip_podcast">Podcast</button>
+        <button class="chip" data-chip="Giải trí" data-i18n="chip_ent">Giải trí</button>
+        <button class="chip" data-chip="Công nghệ" data-i18n="chip_tech">Công nghệ</button>
+        <button class="chip" data-chip="Học tập" data-i18n="chip_edu">Học tập</button>
+        <button class="chip" data-chip="Ẩm thực" data-i18n="chip_food">Ẩm thực</button>
+      </div>
+
+      <!-- Feed / Search / Explore View -->
+      <section id="view-grid" class="view">
+        <div id="grid-header" class="section-bar hidden">
+          <div class="section-bar-left">
+            <button id="btn-search-back" class="pill-btn hidden" data-i18n="back_home" title="Về trang chủ">&larr; Trang chủ</button>
+            <h2 id="grid-title" class="section-title"></h2>
+          </div>
+          <div class="row-gap">
+            <button id="btn-playlist-play-all" class="pill-btn hidden" data-i18n="play_all">Phát tất cả</button>
+            <button id="btn-playlist-dl-all" class="primary-btn compact-pill hidden" data-i18n="dl_playlist">Tải cả playlist</button>
+            <span id="grid-meta" class="meta-badge"></span>
+          </div>
+        </div>
+        <div id="video-grid" class="video-grid"></div>
+        <div id="grid-status" class="status-box hidden"></div>
+        <div class="load-more-wrap">
+          <button id="btn-load-more" class="pill-btn hidden" data-i18n="load_more">Tải thêm video</button>
+        </div>
+      </section>
+
+      <!-- Offline Downloads View -->
+      <section id="view-offline" class="view hidden">
+        <div class="section-bar">
+          <h2 class="section-title" data-i18n="offline_title">Đã tải về (Xem offline)</h2>
+          <div class="row-gap">
+            <button id="btn-offline-open-dir" class="pill-btn" data-i18n="open_dl_dir">Mở thư mục tải</button>
+          </div>
+        </div>
+        <div id="offline-filters" class="offline-filters"></div>
+        <div id="offline-list" class="offline-grid"></div>
+        <div id="offline-empty" class="status-box hidden"></div>
+      </section>
+
+      <!-- Saved / Library View -->
+      <section id="view-saved" class="view hidden">
+        <div class="section-bar">
+          <h2 class="section-title" data-i18n="lib_title">Thư viện của bạn</h2>
+          <div class="subtab-bar">
+            <button class="subtab active" data-lib="saved" data-i18n="lib_saved">Video đã lưu</button>
+            <button class="subtab" data-lib="history" data-i18n="lib_history">Lịch sử xem</button>
+            <button class="subtab" data-lib="subs" data-i18n="lib_subs">Kênh đăng ký</button>
+          </div>
+        </div>
+        <div id="lib-actions" class="lib-actions hidden">
+          <button id="btn-clear-history" class="pill-btn" data-i18n="clear_history">Xoá lịch sử xem</button>
+        </div>
+        <div id="lib-content" class="video-grid"></div>
+        <div id="lib-empty" class="status-box hidden"></div>
+      </section>
+
+      <!-- Profile View -->
+      <section id="view-profile" class="view hidden">
+        <div class="profile-hero">
+          <div class="profile-avatar" id="profile-avatar">E</div>
+          <div class="profile-info">
+            <h2 id="profile-name">Khách (Chưa đăng nhập)</h2>
+            <div id="profile-meta" class="profile-meta muted hidden"></div>
+            <p id="profile-desc" class="muted" data-i18n="profile_desc">Xem tự do không quảng cáo. Đăng nhập bằng mã 6 số từ điện thoại hoặc cookie để đồng bộ đề xuất riêng của bạn.</p>
+            <div class="profile-actions">
+              <button id="btn-profile-login" class="primary-btn" data-i18n="profile_login">Đăng nhập / Ghép nối 6 số</button>
+              <button id="btn-profile-logout" class="pill-btn hidden" data-i18n="logout">Đăng xuất</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card" id="stat-saved-card">
+            <div class="stat-num" id="stat-saved">0</div>
+            <div class="stat-lbl" data-i18n="stat_saved">Video đã lưu</div>
+          </div>
+          <div class="stat-card" id="stat-history-card">
+            <div class="stat-num" id="stat-history">0</div>
+            <div class="stat-lbl" data-i18n="stat_history">Video đã xem</div>
+          </div>
+          <div class="stat-card" id="stat-subs-card">
+            <div class="stat-num" id="stat-subs">0</div>
+            <div class="stat-lbl" data-i18n="stat_subs">Kênh đăng ký</div>
+          </div>
+        </div>
+
+        <div class="profile-quick">
+          <h3 class="sub-heading" data-i18n="quick_settings">Cài đặt nhanh</h3>
+          <div class="quick-row">
+            <label class="switch-row">
+              <span data-i18n="dark_theme">Giao diện Tối</span>
+              <input id="quick-dark" type="checkbox" checked>
+              <span class="toggle"></span>
+            </label>
+            <label class="switch-row">
+              <span data-i18n="autoplay_next">Tự phát video tiếp theo</span>
+              <input id="quick-autoplay" type="checkbox" checked>
+              <span class="toggle"></span>
+            </label>
+            <label class="select-row">
+              <span data-i18n="default_quality">Chất lượng mặc định</span>
+              <select id="quick-quality" class="compact-select">
+                <option value="auto">Tự động (720p HD)</option>
+                <option value="1080p">1080p Full HD</option>
+                <option value="720p">720p HD</option>
+                <option value="480p">480p</option>
+                <option value="360p">360p Tiết kiệm</option>
+                <option value="audio">Chỉ nghe nhạc (Audio)</option>
+              </select>
+            </label>
+            <label class="select-row">
+              <span data-i18n="lang_label">Ngôn ngữ</span>
+              <select id="quick-lang" class="compact-select">
+                <option value="vi">Tiếng Việt (VI)</option>
+                <option value="en">English (EN)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="section-bar" style="margin-top: 24px;">
+          <h3 class="sub-heading" data-i18n="recent_history">Xem gần đây</h3>
+          <button id="btn-profile-see-history" class="pill-btn" data-i18n="see_all">Xem tất cả</button>
+        </div>
+        <div id="profile-recent-grid" class="video-grid"></div>
+      </section>
+
+      <!-- Watch View -->
+      <section id="view-watch" class="view hidden">
+        <!-- Sticky pinned title bar when scrolling down -->
+        <div id="watch-pinned-bar" class="watch-pinned-bar hidden">
+          <div class="pinned-text" id="pinned-scroll-top" title="Cuộn lên đầu">
+            <div id="pinned-title" class="pinned-title"></div>
+            <div id="pinned-sub" class="pinned-sub muted"></div>
+          </div>
+          <div class="pinned-actions">
+            <button id="btn-pinned-play" class="icon-btn sm" title="Phát / Tạm dừng">
+              <svg id="icon-pinned-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </button>
+            <button id="btn-pinned-queue" class="pill-btn compact-pill">Hàng đợi</button>
+          </div>
+        </div>
+        <div class="watch-layout">
+          <div class="watch-primary">
+            <div class="watch-player-frame">
+              <div id="player-slot" class="player-slot">
+                <!-- Shared live player node lives here or inside mini-player -->
+                <div id="player-shell" class="player-shell paused">
+                  <video id="video-el" playsinline preload="auto"></video>
+                  <audio id="audio-el" preload="auto"></audio>
+
+                  <div id="audio-overlay" class="audio-overlay hidden">
+                    <img id="audio-bg" class="audio-bg" alt="" referrerpolicy="no-referrer">
+                    <div class="audio-center">
+                      <img id="audio-thumb" class="audio-thumb" alt="" referrerpolicy="no-referrer">
+                      <div class="audio-badge">Chế độ nghe nền (Audio M4A)</div>
+                    </div>
+                  </div>
+
+                  <div id="player-spinner" class="player-spinner hidden">
+                    <div class="spinner"></div>
+                    <span id="player-spinner-text">Đang tải luồng phát...</span>
+                  </div>
+
+                  <div id="player-error" class="player-error hidden">
+                    <div id="player-error-msg">Không thể phát video này.</div>
+                    <button id="btn-player-retry" class="primary-btn">Thử luồng khác</button>
+                  </div>
+
+                  <div id="seek-feedback-left" class="seek-ripple left hidden">&laquo; 10s</div>
+                  <div id="seek-feedback-right" class="seek-ripple right hidden">10s &raquo;</div>
+
+                  <!-- Click zone for play/pause & double click seek -->
+                  <div id="player-hit" class="player-hit"></div>
+
+                  <!-- Custom Controls -->
+                  <div id="player-controls" class="player-controls">
+                    <div id="seek-wrap" class="seek-wrap" role="slider" aria-label="Tiến độ phát">
+                      <div id="seek-tooltip" class="seek-tooltip hidden">0:00</div>
+                      <div class="seek-track">
+                        <div id="seek-buffer" class="seek-buffer"></div>
+                        <div id="seek-fill" class="seek-fill"></div>
+                        <div id="seek-thumb" class="seek-thumb"></div>
+                      </div>
+                    </div>
+
+                    <div class="ctrl-row">
+                      <div class="ctrl-left">
+                        <button id="btn-play" class="ctrl-btn" title="Phát / Tạm dừng (Space / K)">
+                          <svg id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                        </button>
+                        <button id="btn-next" class="ctrl-btn" title="Video tiếp theo">
+                          <svg viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+                        </button>
+                        <div class="vol-group">
+                          <button id="btn-mute" class="ctrl-btn" title="Tắt / Bật tiếng (M)">
+                            <svg id="icon-vol" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 7.97v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+                          </button>
+                          <input id="vol-slider" class="vol-slider" type="range" min="0" max="1" step="0.02" value="1" aria-label="Âm lượng">
+                        </div>
+                        <span id="time-display" class="time-display">0:00 / 0:00</span>
+                      </div>
+
+                      <div class="ctrl-right">
+                        <div class="popover-anchor">
+                          <button id="btn-speed" class="ctrl-text-btn" title="Tốc độ phát">1x</button>
+                          <div id="menu-speed" class="ctrl-menu hidden">
+                            <button data-speed="0.5">0.5x</button>
+                            <button data-speed="0.75">0.75x</button>
+                            <button data-speed="1" class="active">1x (Chuẩn)</button>
+                            <button data-speed="1.25">1.25x</button>
+                            <button data-speed="1.5">1.5x</button>
+                            <button data-speed="2">2x</button>
+                          </div>
+                        </div>
+                        <div class="popover-anchor">
+                          <button id="btn-quality" class="ctrl-text-btn" title="Chọn chất lượng">Auto</button>
+                          <div id="menu-quality" class="ctrl-menu hidden"></div>
+                        </div>
+                        <button id="btn-audio-toggle" class="ctrl-btn" title="Chế độ chỉ nghe nhạc">
+                          <svg viewBox="0 0 24 24"><path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/></svg>
+                        </button>
+                        <button id="btn-mini" class="ctrl-btn" title="Thu nhỏ Mini-Player (I)">
+                          <svg viewBox="0 0 24 24"><path d="M19 11h-8v6h8v-6zm4 8V4.98C23 3.88 22.1 3 21 3H3c-1.1 0-2 .88-2 1.98V19c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2zm-2 .02H3V4.97h18v14.05z"/></svg>
+                        </button>
+                        <button id="btn-pip" class="ctrl-btn" title="Picture-in-Picture">
+                          <svg viewBox="0 0 24 24"><path d="M19 7h-8v6h8V7zm2-4H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14z"/></svg>
+                        </button>
+                        <button id="btn-fullscreen" class="ctrl-btn" title="Toàn màn hình (F)">
+                          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <h1 id="watch-title" class="watch-title">Đang tải...</h1>
+
+            <div class="watch-meta-row">
+              <div class="channel-block">
+                <div id="watch-ch-avatar" class="ch-avatar">?</div>
+                <div class="ch-info">
+                  <div id="watch-ch-name" class="ch-name"></div>
+                  <div id="watch-ch-subs" class="ch-subs muted"></div>
+                </div>
+                <button id="btn-subscribe" class="sub-btn" data-i18n="subscribe">Đăng ký</button>
+              </div>
+
+              <div class="action-pills">
+                <button id="btn-watch-save" class="pill-btn" data-i18n="save">Lưu</button>
+                <button id="btn-watch-download" class="pill-btn" data-i18n="download">Tải về</button>
+                <button id="btn-watch-queue" class="pill-btn" data-i18n="queue">Hàng đợi</button>
+                <button id="btn-watch-audio" class="pill-btn" data-i18n="audio_mode">Nghe nền</button>
+                <button id="btn-watch-mini" class="pill-btn" data-i18n="mini_mode">Thu nhỏ</button>
+                <button id="btn-watch-tray" class="pill-btn" data-i18n="tray_mode">Chạy nền</button>
+                <button id="btn-watch-copy" class="pill-btn" data-i18n="copy">Sao chép</button>
+                <button id="btn-watch-back" class="pill-btn" data-i18n="back">&larr; Quay lại</button>
+              </div>
+            </div>
+
+            <div id="watch-desc-card" class="desc-card">
+              <div class="desc-head">
+                <span id="watch-views"></span>
+                <span id="watch-published" class="muted"></span>
+                <span id="watch-source" class="meta-badge"></span>
+              </div>
+              <pre id="watch-desc" class="desc-text"></pre>
+              <button id="btn-desc-toggle" class="link-btn hidden">Xem thêm</button>
+            </div>
+          </div>
+
+          <aside class="watch-secondary">
+            <div id="user-queue-box" class="queue-box hidden">
+              <div class="related-head">
+                <h3 id="user-queue-title">Danh sách đang phát (0)</h3>
+                <button id="btn-queue-clear" class="link-btn" style="font-size:12px;">Xóa</button>
+              </div>
+              <div id="user-queue-list" class="related-list"></div>
+            </div>
+            <div class="related-head">
+              <h3 data-i18n="up_next">Tiếp theo</h3>
+              <label class="switch-row compact">
+                <span data-i18n="autoplay">Tự phát</span>
+                <input id="watch-autoplay" type="checkbox" checked>
+                <span class="toggle"></span>
+              </label>
+            </div>
+            <div id="related-list" class="related-list"></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Mini-Player -->
+  <div id="mini-player" class="mini-player hidden">
+    <div id="mini-player-slot" class="mini-slot"></div>
+    <div class="mini-bar">
+      <div class="mini-text" id="mini-expand-area" title="Mở rộng trình phát">
+        <div id="mini-title" class="mini-title"></div>
+        <div id="mini-channel" class="mini-channel muted"></div>
+      </div>
+      <div class="mini-btns">
+        <button id="btn-mini-play" class="icon-btn sm" title="Phát / Tạm dừng">
+          <svg id="icon-mini-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+        <button id="btn-mini-expand" class="icon-btn sm" title="Mở rộng">
+          <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+        </button>
+        <button id="btn-mini-close" class="icon-btn sm" title="Đóng">
+          <svg viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-dot Video Context Menu -->
+  <div id="ctx-menu" class="ctx-menu hidden" role="menu">
+    <button id="ctx-queue" data-i18n="ctx_queue">Thêm vào danh sách đang phát</button>
+    <button id="ctx-play-next" data-i18n="ctx_play_next">Phát tiếp theo</button>
+    <button id="ctx-download" data-i18n="ctx_dl">Tải về (Video / Audio)</button>
+    <button id="ctx-batch-add" data-i18n="ctx_batch">Thêm vào hàng tải nhiều</button>
+    <button id="ctx-audio" data-i18n="ctx_audio">Nghe nền (Audio)</button>
+    <button id="ctx-save" data-i18n="ctx_save">Lưu video</button>
+    <button id="ctx-copy" data-i18n="ctx_copy">Sao chép link</button>
+  </div>
+
+  <!-- Multi-Select Floating Bar -->
+  <div id="batch-bar" class="batch-bar hidden" role="region" aria-label="Chọn nhiều video">
+    <span id="batch-count" class="batch-count">Đã chọn 0 video</span>
+    <button id="btn-batch-select-all" class="pill-btn compact-pill" data-i18n="select_all">Chọn tất cả</button>
+    <button id="btn-batch-open" class="primary-btn compact-pill" data-i18n="cfg_download">Cấu hình &amp; Tải về</button>
+    <button id="btn-batch-clear" class="pill-btn compact-pill" data-i18n="unselect">Bỏ chọn</button>
+  </div>
+
+  <!-- Download Modal (Single & Multi-Video Batch Config) -->
+  <div id="modal-download" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 id="dl-modal-heading">Tải về (Video / Audio)</h3>
+        <button class="icon-btn sm modal-close" data-close="modal-download" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div id="dl-bulk-bar" class="dl-bulk-bar">
+          <span class="muted sm">Áp dụng nhanh:</span>
+          <select id="dl-bulk-type" class="dl-select" aria-label="Loại hình chung">
+            <option value="video">Video (MP4)</option>
+            <option value="audio">Audio</option>
+          </select>
+          <select id="dl-bulk-quality" class="dl-select" aria-label="Chất lượng chung">
+            <option value="1080p">1080p HD</option>
+            <option value="720p" selected>720p HD</option>
+            <option value="480p">480p HD</option>
+            <option value="360p">360p MP4</option>
+          </select>
+          <button id="btn-dl-apply-all" class="pill-btn compact-pill">Áp dụng tất cả</button>
+          <button id="btn-dl-add-queue" class="pill-btn compact-pill">+ Từ hàng đợi phát</button>
+        </div>
+        <div id="dl-playlist-bar" class="dl-playlist-bar">
+          <label class="dl-check-label">
+            <input id="dl-group-playlist" type="checkbox" checked>
+            <span>Gôm vào thư mục playlist</span>
+          </label>
+          <input id="dl-playlist-name" class="text-input dl-pl-input" type="text" placeholder="Tên thư mục / Playlist (VD: Tây Du Ký 1986 — để trống nếu lưu rời)">
+        </div>
+        <div id="dl-batch-list" class="dl-batch-list"></div>
+        <div class="dl-modal-footer">
+          <div id="dl-ytdlp-wrap" class="row-gap">
+            <button id="btn-dl-ytdlp-mp4" class="pill-btn compact-pill">Chép yt-dlp MP4</button>
+            <button id="btn-dl-ytdlp-mp3" class="pill-btn compact-pill">Chép yt-dlp MP3</button>
+          </div>
+          <button id="btn-dl-start" class="primary-btn">Bắt đầu tải (0)</button>
+        </div>
+        <div id="dl-status" class="pair-msg muted" style="margin-top:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Collapsible Background Download Manager Drawer -->
+  <div id="dl-drawer" class="dl-drawer hidden" role="region" aria-label="Quản lý tải xuống">
+    <div id="dl-drawer-head" class="dl-drawer-head">
+      <span id="dl-drawer-summary" class="dl-drawer-summary">Tải xuống</span>
+      <div class="dl-drawer-actions">
+        <button id="btn-dl-open-folder" class="icon-btn sm" title="Mở thư mục Downloads\EbutYou" aria-label="Mở thư mục">
+          <svg viewBox="0 0 24 24"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+        </button>
+        <button id="btn-dl-clear-done" class="dl-mini-txt-btn" title="Xoá mục đã xong">Xoá xong</button>
+        <button id="btn-dl-collapse" class="icon-btn sm" title="Thu gọn / Mở rộng" aria-label="Thu gọn">&#9662;</button>
+        <button id="btn-dl-close" class="icon-btn sm" title="Ẩn khung tải" aria-label="Ẩn">&times;</button>
+      </div>
+    </div>
+    <div id="dl-drawer-list" class="dl-drawer-list"></div>
+  </div>
+
+  <!-- Account & Pairing Modal -->
+  <div id="modal-account" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-head">
+        <h3 data-i18n="acc_modal_title">Tài khoản &amp; Ghép nối nhanh</h3>
+        <button class="icon-btn sm modal-close" data-close="modal-account" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-status-bar">
+        <span id="modal-acc-status">Đang ở chế độ Khách</span>
+        <button id="btn-modal-logout" class="pill-btn hidden" data-i18n="logout">Đăng xuất</button>
+      </div>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-mtab="pair" data-i18n="acc_tab_pair">Ghép nối 6 số (Wi-Fi)</button>
+        <button class="modal-tab" data-mtab="cookie" data-i18n="acc_tab_cookie">Dán / Thả cookies.txt</button>
+        <button class="modal-tab" data-mtab="oauth" data-i18n="acc_tab_oauth">OAuth TV Code</button>
+      </div>
+      <div class="modal-body">
+        <!-- Tab Pairing -->
+        <div id="mtab-pair" class="mtab-pane">
+          <div class="pair-grid">
+            <div class="pair-card">
+              <h4>Nhận đăng nhập từ điện thoại</h4>
+              <p class="muted sm">Tạo mã PIN 6 số trên PC này. Mở EbutYou trên Android (hoặc trình duyệt cùng Wi-Fi) để gửi cookie vào PC.</p>
+              <div id="pair-rx-idle">
+                <button id="btn-pair-start" class="primary-btn">Tạo mã 6 số</button>
+              </div>
+              <div id="pair-rx-active" class="hidden">
+                <div id="pair-pin-display" class="pin-display">--- ---</div>
+                <div id="pair-ips" class="pair-ips muted sm"></div>
+                <div id="pair-rx-msg" class="pair-msg">Đang chờ điện thoại gửi...</div>
+                <button id="btn-pair-stop" class="pill-btn">Đóng phiên ghép nối</button>
+              </div>
+            </div>
+
+            <div class="pair-card">
+              <h4>Gửi cookie từ PC sang Android</h4>
+              <p class="muted sm">Mở màn hình nhận mã trên EbutYou Android, rồi nhập mã 6 số hiển thị trên điện thoại vào đây.</p>
+              <input id="pair-send-pin" class="text-input pin-input" type="text" maxlength="7" placeholder="VD: 123456" inputmode="numeric">
+              <input id="pair-send-ip" class="text-input" type="text" placeholder="IP điện thoại (để trống = tự dò LAN)">
+              <button id="btn-pair-send" class="primary-btn">Gửi sang điện thoại</button>
+              <div id="pair-send-msg" class="pair-msg muted"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Cookie -->
+        <div id="mtab-cookie" class="mtab-pane hidden">
+          <div id="cookie-drop" class="drop-zone">
+            Kéo thả file <b>cookies.txt</b> vào đây hoặc <label class="link-btn">chọn file<input id="cookie-file" type="file" accept=".txt" hidden></label>
+          </div>
+          <textarea id="cookie-input" class="text-area" rows="5" placeholder="Dán header Cookie (có SAPISID / __Secure-3PAPISID) hoặc nội dung file cookies.txt..."></textarea>
+          <div class="row-end">
+            <button id="btn-cookie-save" class="primary-btn">Lưu &amp; xác thực cookie</button>
+          </div>
+          <div id="cookie-msg" class="pair-msg muted"></div>
+        </div>
+
+        <!-- Tab OAuth -->
+        <div id="mtab-oauth" class="mtab-pane hidden">
+          <p class="muted sm">Nhập Google OAuth TV Client ID của riêng bạn để đăng nhập bằng mã thiết bị chính thức.</p>
+          <input id="oauth-cid" class="text-input" type="text" placeholder="Google OAuth Client ID (.apps.googleusercontent.com)">
+          <input id="oauth-csec" class="text-input" type="password" placeholder="Client Secret (tuỳ chọn)">
+          <button id="btn-oauth-start" class="primary-btn">Lấy mã thiết bị</button>
+          <div id="oauth-box" class="oauth-box hidden">
+            <div>Mở: <a id="oauth-url" href="#" target="_blank" rel="noopener"></a></div>
+            <div>Nhập mã: <strong id="oauth-code" class="oauth-code"></strong></div>
+            <button id="btn-oauth-poll" class="pill-btn">Kiểm tra đăng nhập</button>
+          </div>
+          <div id="oauth-msg" class="pair-msg muted"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings Modal -->
+  <div id="modal-settings" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-i18n="settings_modal_title">Cài đặt EbutYou PC</h3>
+        <button class="icon-btn sm modal-close" data-close="modal-settings" aria-label="Đóng">&times;</button>
+      </div>
+      <div class="modal-body settings-list">
+        <label class="field-row">
+          <span data-i18n="lang_label">Ngôn ngữ giao diện</span>
+          <select id="set-lang" class="compact-select">
+            <option value="vi">Tiếng Việt (VI)</option>
+            <option value="en">English (EN)</option>
+          </select>
+        </label>
+        <label class="switch-row">
+          <span data-i18n="dark_theme">Giao diện Tối</span>
+          <input id="set-dark" type="checkbox">
+          <span class="toggle"></span>
+        </label>
+        <label class="switch-row">
+          <span data-i18n="autoplay_next">Tự phát video tiếp theo</span>
+          <input id="set-autoplay" type="checkbox">
+          <span class="toggle"></span>
+        </label>
+        <label class="switch-row">
+          <span data-i18n="close_to_tray_desc">Giữ chạy nền dưới khay hệ thống (thu nhỏ / đóng cửa sổ vẫn phát nhạc)</span>
+          <input id="set-tray" type="checkbox">
+          <span class="toggle"></span>
+        </label>
+        <label class="switch-row">
+          <span data-i18n="group_pl_desc">Tự gôm &amp; tạo thư mục theo tên playlist khi tải</span>
+          <input id="set-group-playlist" type="checkbox" checked>
+          <span class="toggle"></span>
+        </label>
+        <div class="field-col">
+          <span data-i18n="dl_dir_label">Thư mục lưu file tải xuống (để trống = Downloads\EbutYou)</span>
+          <div class="dir-row">
+            <input id="set-download-dir" class="text-input" type="text" placeholder="VD: D:\Phim\EbutYou">
+            <button id="btn-pick-dl-dir" type="button" class="pill-btn compact-pill" data-i18n="pick_btn">Chọn...</button>
+            <button id="btn-open-dl-dir" type="button" class="pill-btn compact-pill" data-i18n="open_btn">Mở</button>
+          </div>
+        </div>
+        <label class="field-row">
+          <span data-i18n="default_quality">Chất lượng mặc định</span>
+          <select id="set-quality" class="compact-select">
+            <option value="auto">Tự động (720p HD)</option>
+            <option value="1080p">1080p Full HD</option>
+            <option value="720p">720p HD</option>
+            <option value="480p">480p</option>
+            <option value="360p">360p Tiết kiệm</option>
+            <option value="audio">Chỉ nghe nhạc (Audio)</option>
+          </select>
+        </label>
+        <label class="field-col">
+          <span data-i18n="mirror_label">Custom Mirror URL (Invidious / Piped — để trống dùng pool tự động)</span>
+          <input id="set-mirror" class="text-input" type="url" placeholder="https://example.mirror">
+        </label>
+        <div class="row-gap">
+          <button id="btn-set-clear-watch" class="pill-btn" data-i18n="clear_history">Xoá lịch sử xem</button>
+          <button id="btn-set-clear-search" class="pill-btn" data-i18n="clear_search_hist">Xoá lịch sử tìm kiếm</button>
+        </div>
+        <div class="about-box">
+          <strong>EbutYou PC v1.2.0</strong> — Standalone Pure Rust + SQLite + Embedded UI.
+        </div>
+        <div class="row-between">
+          <button id="btn-set-quit" class="pill-btn danger" data-i18n="quit_full">Thoát hoàn toàn</button>
+          <button id="btn-set-save" class="primary-btn" data-i18n="save_settings">Lưu cài đặt</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="/i18n.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

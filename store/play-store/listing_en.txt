@@ -1,0 +1,21 @@
+App Name: EbutYou
+Short Description (max 80): Lightweight ad-free video & audio player for Android 2.3.3 to Android 16.
+Category: Video Players & Editors
+Content Rating: Everyone / 3+
+
+Full Description:
+EbutYou is a fast, lightweight, privacy-first video and audio streaming client built to run smoothly across Android 2.3.3 (API 10) through Android 16 (API 36).
+
+Key Features:
+• Wholesome First-Run & Habit-Based Home Feed: First-time users get curated Education, Science, Animation, and Music content; returning users get local habit-based recommendations without cloud tracking.
+• Smooth Infinite Scroll across Home, Explore, and Search feeds.
+• Background Audio-Only Mode to save battery and data with screen-off playback.
+• Playing Queue & Play Next controls.
+• Offline Downloads with custom storage folder, automatic playlist subfolder grouping (VLC-friendly), and built-in offline library.
+• 6-Digit LAN Pairing with 2-tier UDP + TCP auto-discovery to sign in easily across devices.
+• 1-Tap Bilingual Vietnamese / English (VI / EN) UI toggle and Dark AMOLED / Light themes.
+• Zero ads, zero analytics, 100% local SQLite storage.
+
+Contact Email: myselfemail2003@gmail.com
+Privacy Policy URL: https://github.com/knl32167/ebutyou/blob/main/PRIVACY_POLICY.md
+Website / Source: https://github.com/knl32167/ebutyou

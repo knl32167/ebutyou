@@ -1,0 +1,16 @@
+<vi-VN>
+v1.2.0:
+- Trang chủ sạch (Giáo dục, Hoạt hình, Âm nhạc) và tự đề xuất theo thói quen cục bộ.
+- Sửa lỗi cuộn tải thêm video vô tận ở Trang chủ, Khám phá, Tìm kiếm.
+- Nâng cấp tự dò LAN 2 tầng (UDP + quét cổng TCP 18765) cho ghép đôi mã 6 số.
+- Hiển thị đầy đủ tên tài khoản, @handle, email và ảnh đại diện sau khi đăng nhập.
+- Thêm nút chuyển ngôn ngữ Việt / Anh (VI / EN) ngay trên thanh trên cùng và Cài đặt.
+</vi-VN>
+<en-US>
+v1.2.0:
+- Wholesome first-run Home feed (Education, Animation, Music) + local habit-based recommendations.
+- Fixed infinite scroll pagination across Home, Explore, and Search.
+- Upgraded 2-tier LAN auto-discovery (UDP + parallel TCP 18765 scan) for 6-digit pairing.
+- Displays real account name, @handle, email, and avatar after sign-in.
+- Added 1-tap Vietnamese / English (VI / EN) UI language toggle.
+</en-US>

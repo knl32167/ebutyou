@@ -1,0 +1,21 @@
+App Name: EbutYou
+Short Description (max 80): Trình xem video & nghe nhạc nhẹ, sạch, hỗ trợ Android cổ tới Android 16.
+Category: Video Players & Editors
+Content Rating: Everyone / 3+
+
+Full Description:
+EbutYou là trình xem video và nghe nhạc tối giản, nhẹ và ưu tiên quyền riêng tư — tương thích từ Android 2.3.3 (API 10) đến Android 16 (API 36).
+
+Tính năng nổi bật:
+• Trang chủ lành mạnh & thông minh: Lần đầu mở chỉ đề xuất nội dung Giáo dục, Khoa học, Hoạt hình và Âm nhạc; tự động cá nhân hóa theo thói quen xem cục bộ.
+• Cuộn vô tận mượt mà ở Trang chủ, Khám phá và Tìm kiếm.
+• Chế độ nghe nền (Audio Only) tiết kiệm pin & dữ liệu, giữ nhạc chạy khi tắt màn hình.
+• Hàng đợi phát (Queue) & Phát tiếp theo.
+• Tải video / audio để xem offline, tùy chọn thư mục lưu và tự gôm theo thư mục Playlist (dễ mở bằng VLC).
+• Ghép nối nhanh bằng mã 6 số qua Wi-Fi LAN (tự dò 2 tầng UDP + TCP).
+• Song ngữ Việt / Anh (VI / EN) chuyển đổi 1 chạm, hỗ trợ giao diện Tối (Dark AMOLED) và Sáng.
+• Không quảng cáo, không theo dõi (zero-tracking), mọi lịch sử và cài đặt lưu cục bộ trên máy.
+
+Email liên hệ: myselfemail2003@gmail.com
+URL Chính sách quyền riêng tư: https://github.com/knl32167/ebutyou/blob/main/PRIVACY_POLICY.md
+Website / Mã nguồn: https://github.com/knl32167/ebutyou
